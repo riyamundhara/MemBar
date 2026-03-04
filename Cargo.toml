@@ -1,0 +1,21 @@
+[package]
+name = "membar"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.27.2"
+libc = "0.2.153"
+tray-icon = "0.21.2"
+image = "0.25"
+winit = "0.29.15"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+raw-window-handle = "0.6"
+objc2 = "0.6"
+objc2-foundation = "0.3"
+objc2-app-kit = { version = "0.3", features = ["NSGraphics", "NSResponder", "NSView", "NSVisualEffectView", "NSWindow"] }
+objc2-quartz-core = { version = "0.3", features = ["objc2-core-foundation"] }
+
+[profile.dev.package.objc2]
+debug-assertions = false
